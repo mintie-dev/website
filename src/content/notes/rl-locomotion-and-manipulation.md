@@ -31,7 +31,7 @@ summary: "Locomotion policies, CAN bus latency, PPO, training on visual input, a
 2. **Teacher-student distillation** (Menlo's choice):
    - Step 1 (RL): exact carton state from sim → TEACHER → actions
    - Step 2 (imitation): camera images → STUDENT → copies the teacher's actions
-   - \+ **DAgger** (Dataset Aggregation): plain imitation drifts into states the teacher never visited → fix: let the student drive, have the teacher label what it would do in the states the student reaches, add those labels to the data, retrain → the student learns to recover from its own mistakes.
+   - \+ **DAgger** (Dataset Aggregation): plain imitation drifts into states the teacher never visited → fix: let the student drive, have the teacher label what it would do in the states the student reaches, add those labels to the data, retrain → the student learns to recover from its own mistakes. More in [DAgger](/notes/dagger).
 
    → Cheaper but more pipeline.
 3. **Modular: pose estimator + state policy** (e.g. IKER): camera → off-the-shelf pose estimator → RL policy → actions.
