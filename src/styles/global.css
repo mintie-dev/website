@@ -62,6 +62,25 @@ figure.yt iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 24px; margin: 32px 0; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .stats .num { display: block; font-size: 36px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .stats .label { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+/* clickable project timeline: dots on a line, each phase links to its section; stacks vertically on phones */
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 12px; margin: 0 0 32px; padding-top: 14px; position: relative; }
+.timeline::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; border-top: 2px solid var(--rule); }
+.timeline a { position: relative; display: block; padding-top: 6px; font-size: 14px; line-height: 1.35; }
+.timeline a::before { content: ""; position: absolute; top: -15px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }
+.timeline a.now::before { background: var(--badge-bg); border-color: var(--badge-fg); }
+.timeline a:hover::before { background: var(--fg); }
+.timeline span { display: block; }
+.timeline .when { color: var(--muted); font-size: 13px; }
+.timeline .what { font-weight: 600; }
+.timeline .out { color: var(--muted); }
+.timeline a:hover .what { text-decoration: underline; text-underline-offset: 2px; }
+h2[id] { scroll-margin-top: 16px; }
+@media (max-width: 560px) {
+  .timeline { grid-template-columns: 1fr; gap: 14px; padding: 0 0 0 22px; }
+  .timeline::before { top: 6px; bottom: 6px; left: 5px; right: auto; border-top: 0; border-left: 2px solid var(--rule); }
+  .timeline a { padding-top: 0; }
+  .timeline a::before { top: 3px; left: -22px; }
+}
 pre { overflow-x: auto; font-size: 14px; padding: 12px; border: 1px solid var(--rule); }
 code { font-size: 0.92em; }
 table { border-collapse: collapse; margin: 0 0 16px; font-size: 15px; display: block; max-width: 100%; overflow-x: auto; } /* wide tables scroll on phones */
