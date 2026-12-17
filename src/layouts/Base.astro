@@ -3,12 +3,14 @@ import '../styles/global.css';
 import { url } from '../lib/util';
 
 // `bare` drops the menu bar and footer (letter and mailbox pages); `noindex` keeps a page out of search.
-interface Props { title?: string; description?: string; bare?: boolean; noindex?: boolean }
-const { title, description = 'Le Mai Thi: Robotics & Machine Intelligence at NUS', bare = false, noindex = false } = Astro.props;
+// `image` overrides the link-preview card (a 1200x630 path under public/), e.g. a project's demo snapshot.
+interface Props { title?: string; description?: string; bare?: boolean; noindex?: boolean; image?: string; imageAlt?: string }
+const { title, description = 'Le Mai Thi: Robotics & Machine Intelligence at NUS', bare = false, noindex = false, image, imageAlt } = Astro.props;
 const fullTitle = title ? `${title} — Le Mai Thi` : 'Le Mai Thi';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Link-preview image (Telegram, WhatsApp, X, etc.): the About page highlights.
-const ogImage = new URL('/og-card-2.jpg', Astro.site);
+// Link-preview image (Telegram, WhatsApp, X, etc.): the About page highlights unless the page gives its own.
+const ogImage = new URL(image ?? '/og-card-2.jpg', Astro.site);
+const ogAlt = image ? (imageAlt ?? fullTitle) : 'Le Mai Thi, /leh-maɪ-tiː/. Documenting my Robotics Projects.';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const section = path === '/' ? '/' : '/' + path.split('/')[1];
 const links = [
@@ -35,7 +37,7 @@ const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 's
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Le Mai Thi, /leh-maɪ-tiː/. Documenting my Robotics Projects." />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={url('/favicon.ico')} sizes="48x48" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
