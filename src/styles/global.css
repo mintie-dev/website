@@ -181,3 +181,17 @@ figure .pair + .pair { margin-top: 12px; }
 .sim-embed .sim-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 18px; border-radius: 999px; background: rgba(17, 17, 17, 0.78); color: #fff; font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .sim-embed .sim-start:hover .sim-play { background: #111; }
 .sim-embed .sim-full { position: absolute; right: 8px; bottom: 6px; font-size: 13px; color: var(--muted); background: rgba(250, 249, 246, 0.85); padding: 1px 6px; border-radius: 4px; }
+
+/* in-page fullscreen (public/play/zoombox.js): click outside or Esc to close */
+.zoombox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(10, 10, 10, 0.88); cursor: zoom-out; }
+.zoombox[hidden] { display: none; }
+.zoombox-item { cursor: auto; line-height: 0; }
+.zoombox-item video { max-width: 94vw; max-height: 90vh; width: auto; height: auto; }
+.zoombox-item iframe { width: 92vw; height: 86vh; border: 0; border-radius: 8px; background: var(--bg); }
+.zoombox-close { position: absolute; top: 10px; right: 16px; background: none; border: 0; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; opacity: 0.8; }
+.zoombox-close:hover { opacity: 1; }
+.expandable { position: relative; display: inline-block; max-width: 100%; }
+.pair .expandable { width: 45%; max-width: 260px; }
+.pair .expandable video { width: 100%; }
+.expandable .expand { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 6px; background: rgba(17, 17, 17, 0.6); color: #fff; font-size: 17px; line-height: 30px; cursor: pointer; opacity: 0.85; }
+.expandable .expand:hover { opacity: 1; background: rgba(17, 17, 17, 0.85); }

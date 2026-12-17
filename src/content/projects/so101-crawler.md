@@ -104,3 +104,4 @@ The simulation runs on MuJoCo physics with my trained network. Nothing is script
 Next I'll put this on the real arm: print the sled and run the policy on an ESP32 or a Raspberry Pi Zero.
 
 <script src="/play/sim-embed.js" defer></script>
+<script src="/play/zoombox.js" defer></script>
