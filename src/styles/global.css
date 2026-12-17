@@ -99,7 +99,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .badge-planned { background: var(--rule); color: var(--muted); }
 .small { font-size: 14px; }
 
-/* plain lists of entries (projects, notes) */
+/* plain lists of entries (projects) */
 .entries { list-style: none; padding: 0; margin: 0; }
 .entries li { padding: 12px 0; border-top: 1px solid var(--rule); }
 .entries li:last-child { border-bottom: 1px solid var(--rule); }

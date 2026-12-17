@@ -34,14 +34,4 @@ const projects = defineCollection({
   }),
 });
 
-const notes = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    summary: z.string().optional(),
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = { projects, notes };
+export const collections = { projects };
