@@ -88,7 +88,7 @@ Why that angle? I first assumed it was simply the most robust pose, but the test
 
 By then, the rest of the gait was tuned around the lean. If I force the wrist straight, it crawls just as fast but drifts sideways two to five times more. If I mirror it to +34°, it's almost half as fast. So the angle isn't a better way to crawl. It's a habit the policy grew into, then built everything else around.
 
-<!-- TODO: the fix (v13, base and wrist centred when crawling straight), once training and evaluation are done -->
+I tried retraining it with a penalty for leaning while crawling straight. The base centred easily, but the wrist barely moved (−34° to −30°), and the new policy drifted more and could hardly curve. So I kept the original, and fixed the turning instead: right turns run the left-turn policy mirrored, with its inputs and outputs flipped. Now both sides turn at the same rate.
 
 ## Try it
 
