@@ -82,7 +82,11 @@ Then I programmed it to be driven with your arrow keys:
 
 ### A problem I ran into
 
-When turning, the turn rate was different between left and right, which was unexpected. It turned out the policy had learned to crawl straight with its base and wrist slightly turned (base about +7°, wrist about −34°), and nothing in training told it not to.
+When turning, the turn rate was different between left and right, which was unexpected. It turned out the policy had learned to crawl straight with its base and wrist turned (base about +7°, wrist about −34°).
+
+Why that angle? I first assumed it was simply the most robust pose, but the tests say otherwise. Nothing in the reward cares whether the arm is centred, so a small lean costs nothing, and every training stage started from the one before it. The first policy that could steer held its wrist almost straight (+2°). After domain randomisation it was at −12°, after the switch to the new sled −22°, and after training for ±90° turns −34°. Each stage inherited the previous gait and drifted a little further.
+
+By then, the rest of the gait was tuned around the lean. If I force the wrist straight, it crawls just as fast but drifts sideways two to five times more. If I mirror it to +34°, it's almost half as fast. So the angle isn't a better way to crawl. It's a habit the policy grew into, then built everything else around.
 
 <!-- TODO: the fix (v13, base and wrist centred when crawling straight), once training and evaluation are done -->
 
