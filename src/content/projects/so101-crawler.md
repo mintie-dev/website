@@ -8,12 +8,13 @@ status: ongoing
 stack: [MuJoCo, PPO, Python, ESP32]
 ---
 
-<p class="play-cta"><a href="/play/so101-drive"><b>▶ Play it: drive the crawler in your browser</b></a><br /><span class="muted small">Arrow keys on a laptop, on-screen buttons on a phone. The real physics and the real policy, running live on your device.</span></p>
+Introducing the first drivable SO-101 arm (as far as I know). I searched for an open-source policy that makes an SO-101 crawl and couldn't find one, so I trained my own.
 
-<figure>
-  <video src="/assets/so101-crawler/13_v12_spin.mp4" controls playsinline muted loop preload="metadata"></video>
-  <figcaption>The final policy turning on the spot. Every motion you see was learned, not scripted.</figcaption>
-</figure>
+<div class="sim-embed" data-src="/play/so101-drive?embed">
+  <button class="sim-start" aria-label="Start the live sim"><img src="/assets/so101-crawler/sim_preview.jpg" alt="The SO-101 crawler in the browser sim, with a green trail behind it and three arrow buttons." /><span class="sim-play">▶ Click to drive</span></button>
+  <a class="sim-full" href="/play/so101-drive">full screen ↗</a>
+</div>
+<p class="small muted" style="text-align:center">Runs on real physics, with a policy trained by pure RL.</p>
 
 <div class="stats">
   <div><span class="num">~31 cm/s</span><span class="label">crawl speed (sim)</span></div>
@@ -25,71 +26,77 @@ stack: [MuJoCo, PPO, Python, ESP32]
 
 The SO-101 is a cheap 6-joint arm that's meant to sit on a desk and pick things up. I wanted to see if it could do something it was never designed for: move itself around.
 
-The setup is dumb on purpose. The arm sits on a flat plastic sled with a few skids underneath. No wheels, no legs. The only way to go anywhere is to reach out, plant the gripper on the floor, and pull.
+A worm crawls by shifting where it grips: it moves its front while the back holds, then moves its back while the front holds. That's very hard to copy with one arm. What works better is to reach forward, plant the gripper on the floor as the anchor, and pull the body towards it, over and over. For that, the arm has to reach out without tipping over, so I gave it a flat plastic sled with the battery at the back as a counterweight.
 
-I didn't write the gait. I gave the arm a reward for moving forward and let reinforcement learning (PPO) figure out the rest in a MuJoCo simulation.
+This is pure reinforcement learning: I gave the arm a reward for moving forward and trained it with PPO in a MuJoCo simulation.
 
-## Getting it to crawl at all
+## Getting it to crawl
 
-The first policies found every shortcut. One learned to fling the arm forward and fall over, which technically counts as moving forward, right up until it lands. The next one learned to do a single big pull and then just stop.
-
-<figure>
-  <video src="/assets/so101-crawler/3_v2_one_stroke.mp4" controls playsinline muted loop preload="metadata"></video>
-  <figcaption>One big pull, then nothing. Technically forward.</figcaption>
-</figure>
-
-I tried four runs with different rewards, episode lengths and discount factors. None of them got past that single stroke. What actually fixed it was changing how the policy controls the arm. At first it output small *changes* to the joint targets. When I switched it to output the joint targets *directly* (around a ready pose, still smoothed), the same reward gave a real crawl within about a million steps.
+One of the early problems was the policy finding shortcuts in my reward. First, it learned to fling the arm forward and fall over, which technically moved it forward the fastest. Next, it learned to do one big pull and then just stop.
 
 <figure>
-  <video src="/assets/so101-crawler/4_v5_absolute_works.mp4" controls playsinline muted loop preload="metadata"></video>
-  <figcaption>Same reward, different action space: it crawls.</figcaption>
+  <video src="/assets/so101-crawler/exploit2_one_stroke.mp4" controls playsinline muted loop preload="metadata"></video>
 </figure>
 
-The gait it found is not what I'd have designed. It's a fast little scoot, about 4 strokes a second, each one dragging the sled roughly 9 to 10 cm.
+I tried four runs with different rewards, episode lengths and discount factors. None of them got past that single stroke.
+
+The fix was changing what the policy controls. At first, every 20 ms it output a small *change* to each joint's target angle. Random exploration then just jitters the arm in place: the nudges mostly cancel out, so it almost never stumbles into a full reach-plant-pull motion to learn from. So I switched it to output the joint targets *directly*, as an offset from a ready pose (still smoothed). Now a single action can put the arm anywhere in its range. Same reward, new action space, and it crawled within about a million steps. That was the first working policy.
 
 <figure>
-  <img src="/assets/so101-crawler/training_curves.png" alt="Training speed over environment steps for every run. Runs using delta actions stay near zero; runs using absolute actions climb to about 30 cm/s within one million steps. Later runs are fine-tuned from earlier ones." loading="lazy" />
-  <figcaption>Every training run. Delta actions stay stuck at the bottom; absolute actions take off almost immediately.</figcaption>
+  <video src="/assets/so101-crawler/first_crawl.mp4" controls playsinline muted loop preload="metadata"></video>
 </figure>
 
-## Making it survive the real world
+The gait isn't what I had in mind at first, but it works: a rapid scoot with small strides, about 4 a second, like a baby scooting on its bottom.
 
-A policy that only works in a perfect simulation is useless on a real robot. The first crawler fell apart as soon as I added a bit of sensor noise: it went from about 35 cm/s to under 5.
+## Introducing noise
+
+Now that I had a first prototype, I wanted to add noise and perturbations so the policy could survive outside a perfect simulation, which should help close the sim-to-real gap. The first crawler fell apart as soon as I added a bit of sensor noise: it went from about 35 cm/s to under 5.
 
 <div class="pair">
-  <video src="/assets/so101-crawler/6_v5_noisy_sensors.mp4" controls playsinline muted loop preload="metadata"></video>
-  <video src="/assets/so101-crawler/6_v9b_noisy_sensors.mp4" controls playsinline muted loop preload="metadata"></video>
+  <video src="/assets/so101-crawler/noise_no_dr.mp4" controls playsinline muted loop preload="metadata"></video>
+  <video src="/assets/so101-crawler/noise_dr.mp4" controls playsinline muted loop preload="metadata"></video>
 </div>
-<p class="small muted" style="text-align:center">Same sensor noise. Left: trained in a perfect sim. Right: fine-tuned with randomised physics.</p>
 
-So I trained with domain randomisation: every episode gets different friction, sled weight, servo strength, delays and sensor noise. Training that way from scratch didn't learn anything. Starting from the working crawler and fine-tuning it under randomisation did.
+So I introduced domain randomisation: every episode varies the friction, sled weight, servo strength, delays and sensor noise. These are the things most likely to differ on the real robot, since the SO-101's servos aren't the most accurate or consistent.
 
-I also modelled the servos properly (a delayed, torque-limited motor instead of a perfect one). Trained on a perfect motor, the policy used about 3× the power and didn't crawl on the realistic one at all.
+I also modelled the servos more realistically: a delayed, torque-limited motor instead of a perfect one.
 
-## Steering, and then driving
+## Steering and turning
 
-Crawling straight is nice, but I wanted to *drive* it. So the policy also gets a target heading, and it's trained on targets anywhere within ±90°.
+Crawling straight is nice, but what about driving it? I wanted it to turn on the spot, and to curve left and right while crawling forward. So the policy also gets a target heading, and it's trained on targets anywhere within ±90°.
 
 <figure>
-  <img src="/assets/so101-crawler/steering_paths.png" alt="Top-down paths of 20-second crawls toward target headings from −29° to +29°. The paths follow the dashed target directions closely, both with nominal and randomised physics." loading="lazy" />
-  <figcaption>Crawling toward target headings (an earlier policy trained on ±17°). The dashed lines are the targets.</figcaption>
+  <img src="/assets/so101-crawler/heading.png" alt="Top-down paths of 15-second crawls toward commanded headings from −90° to +90°. Each path closely follows its dashed commanded direction; at ±90° the robot first turns on the spot, then crawls sideways from the start." loading="lazy" />
+  <figcaption><b>Figure 1.</b> Commanded vs. actual heading. Each solid line is one 15 s crawl (4 per heading); dashed lines show the commanded direction.</figcaption>
 </figure>
 
-Then I mapped that to arrow keys:
+Then I programmed it to be driven with your arrow keys:
 
-- **↑** crawls straight and holds its heading.
-- **↑ + ← / →** curves. The target heading stays 17° ahead of where it's pointing, so it keeps turning while you hold the key.
-- **← / →** on its own spins it nearly on the spot, using the base joint to swing the arm wide.
-- **Let go** and the arm freezes where it is.
+- **↑** crawl straight
+- **↑ + ← / →** curve
+- **← / →** turn on the spot
 
-One thing I noticed: it turned tighter to the left than to the right. The arm isn't perfectly symmetric, and the policy had picked a slightly lopsided style. My fix was to mirror it: right turns run the left-turn policy with the inputs and outputs flipped. Now both sides turn at the same rate.
+<figure>
+  <video src="/assets/so101-crawler/drive.mp4" controls playsinline muted loop preload="metadata"></video>
+</figure>
+
+### A problem I ran into
+
+When turning, the turn rate was different between left and right, which was unexpected. It turned out the policy had learned to crawl straight with its base and wrist slightly turned (base about +7°, wrist about −34°), and nothing in training told it not to.
+
+<!-- TODO: the fix (v13, base and wrist centred when crawling straight), once training and evaluation are done -->
 
 ## Try it
 
-**[Drive it here →](/play/so101-drive)**
+<div class="sim-embed" data-src="/play/so101-drive?embed">
+  <button class="sim-start" aria-label="Start the live sim"><img src="/assets/so101-crawler/sim_preview.jpg" alt="The SO-101 crawler in the browser sim." loading="lazy" /><span class="sim-play">▶ Click to drive</span></button>
+  <a class="sim-full" href="/play/so101-drive">full screen ↗</a>
+</div>
 
-The page runs the same MuJoCo physics (compiled to WebAssembly) and the same trained network, live in your browser, 50 times a second. Nothing is pre-recorded. It's the exact model I'm putting on the real robot. I checked the browser version against the Python one: crawl and spin speeds come out within a couple of percent, and curve rates within about 10%.
+The simulation runs on MuJoCo physics with my trained network. Nothing is scripted: the movement isn't pre-programmed or pre-recorded. It's the exact model I trained.
 
 ## What's next
 
-The real one: an SO-101 on a 3D-printed sled, with an ESP32 running the policy and a small Wi-Fi access point so I can drive it from my laptop with the same arrow keys. The firmware is built, and next I need to print the sled and measure the real servos.
+Next I'll put this on the real arm: print the sled and run the policy on an ESP32 or a Raspberry Pi Zero.
+
+<script src="/play/sim-embed.js" defer></script>

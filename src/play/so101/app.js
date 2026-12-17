@@ -151,6 +151,7 @@ function setKey(k, src, on) {
 }
 
 async function main() {
+  if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
   status('Loading MuJoCo (WebAssembly)…');
   const [mujoco, assets] = await Promise.all([loadMujoco(), loadFiles()]);
   status('Building the robot…');

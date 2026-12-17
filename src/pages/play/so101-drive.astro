@@ -28,6 +28,14 @@ import { url } from '../../lib/util';
 <style>
   .play { position: fixed; inset: 0; overflow: hidden; background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; }
   #view { width: 100%; height: 100%; display: block; }
+  :global(body.embed) .top a { display: none; }
+  :global(body.embed) .pad { bottom: 28px; gap: 16px; }
+  :global(body.embed) .pad button { width: 46px; height: 46px; font-size: 17px; border-width: 2px; }
+  :global(body.embed) #btn-up { margin-top: -20px; }
+  :global(body.embed) .help { bottom: 6px; font-size: 12px; }
+  :global(body.embed) #map { width: 84px; height: 84px; top: 8px; right: 8px; }
+  :global(body.embed) .top { top: 8px; left: 10px; font-size: 12px; }
+  :global(body.embed) .top { right: 100px; }
   .top { position: absolute; top: 14px; left: 16px; right: 200px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
   #map { position: absolute; top: 12px; right: 12px; width: 180px; height: 180px; border: 1px solid var(--rule); border-radius: 6px; }
   .pad { position: absolute; left: 0; right: 0; bottom: 56px; display: flex; justify-content: center; gap: 28px; pointer-events: none; }
