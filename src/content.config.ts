@@ -27,6 +27,7 @@ const projects = defineCollection({
     course: z.string().optional(),
     stack: z.array(z.string()).default([]), // e.g. ROS 2; shown after the fields under the title
     paper: z.string().optional(), // link to a research paper/report; marks the project with a document icon
+    play: z.string().optional(), // link to an interactive demo (e.g. a playable sim); marks the project with a cursor icon
     links: z
       .object({ github: z.string().optional(), video: z.string().optional(), other: z.string().optional() })
       .optional(),

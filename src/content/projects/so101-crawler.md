@@ -6,6 +6,7 @@ fields: [software]
 topics: [controls, ai-ml]
 status: ongoing
 stack: [MuJoCo, PPO, Python, ESP32]
+play: /play/so101-drive
 ---
 
 Introducing the first drivable SO-101 arm (as far as I know). I searched for an open-source policy that makes an SO-101 crawl and couldn't find one, so I trained my own.
