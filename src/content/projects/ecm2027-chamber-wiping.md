@@ -1,5 +1,5 @@
 ---
-title: "Long-Horizon Dexterous Manipulation: Servicing a Semiconductor Chamber in Sim"
+title: "Long-Horizon Dexterous Manipulation: Semiconductor Chamber"
 date: 2026-12-17
 summary: "Coming soon."
 fields: [software]
