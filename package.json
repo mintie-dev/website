@@ -8,6 +8,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.2"
+    "@mujoco/mujoco": "^4.2.0",
+    "astro": "^7.4.2",
+    "three": "^0.187.0"
   }
 }

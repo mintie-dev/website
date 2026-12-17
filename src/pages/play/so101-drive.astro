@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/util';
+---
+<Base title="Drive the SO-101 crawler" description="Drive a sled-dragging SO-101 arm with your arrow keys. MuJoCo running in your browser, a policy trained with pure RL." bare>
+  <div class="play">
+    <canvas id="view"></canvas>
+    <div class="top">
+      <a href={url('/projects/so101-crawler')}>← About this project</a>
+      <span id="hud" class="muted"></span>
+    </div>
+    <canvas id="map" width="360" height="360" aria-label="Top-down map: blue path, black = heading, yellow = aim"></canvas>
+    <div class="pad">
+      <button id="btn-left" aria-label="Turn left">◀</button>
+      <button id="btn-up" aria-label="Forward">▲</button>
+      <button id="btn-right" aria-label="Turn right">▶</button>
+    </div>
+    <div id="hint" class="help small">press to drive</div>
+    <button id="btn-reset" class="reset small" hidden>Tipped over · press R to respawn</button>
+    <div id="loading">Loading…</div>
+  </div>
+</Base>
+
+<script>
+  import '../../play/so101/app.js';
+</script>
+
+<style>
+  .play { position: fixed; inset: 0; overflow: hidden; background: var(--bg); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #view { width: 100%; height: 100%; display: block; }
+  .top { position: absolute; top: 14px; left: 16px; right: 200px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+  #map { position: absolute; top: 12px; right: 12px; width: 180px; height: 180px; border: 1px solid var(--rule); border-radius: 6px; }
+  .pad { position: absolute; left: 0; right: 0; bottom: 56px; display: flex; justify-content: center; gap: 28px; pointer-events: none; }
+  .pad button {
+    pointer-events: auto; width: 96px; height: 96px; border-radius: 50%;
+    border: 3px solid rgba(17, 17, 17, 0.18); background: rgba(250, 249, 246, 0.7);
+    font-size: 34px; color: rgba(17, 17, 17, 0.45); cursor: pointer; touch-action: none;
+    transition: background 0.08s, color 0.08s, transform 0.08s;
+  }
+  .pad button.on { background: #3cb46e; border-color: #2e8d56; color: #fff; transform: scale(1.04); }
+  #btn-up { margin-top: -40px; }
+  .help { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: var(--muted); }
+  .reset { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); padding: 8px 14px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
+  #loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--muted); }
+  @media (max-width: 600px) {
+    #map { width: 110px; height: 110px; }
+    .top { right: 130px; }
+    .pad button { width: 84px; height: 84px; }
+    .help { font-size: 12px; padding: 0 8px; }
+  }
+</style>

@@ -1,0 +1,146 @@
+<mujoco model="so101_crawler">
+  <compiler angle="radian" meshdir=""/>
+
+  <option integrator="implicitfast" cone="elliptic"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+  </visual>
+
+  <default>
+    <default class="so101_new_calib">
+      <joint armature="0.005" damping="1" frictionloss="0.1"/>
+      <general input="pos" biastype="affine" gainprm="50" biasprm="0 -50"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+    <default class="sts3215">
+      <joint armature="0.028" damping="0.6" frictionloss="0.052"/>
+      <geom contype="0" conaffinity="0"/>
+      <general forcerange="-2.94 2.94" input="pos" biastype="affine" gainprm="998.22" biasprm="0 -998.22 -2.731"/>
+    </default>
+    <default class="backlash">
+      <joint range="-0.00872665 0.00872665" armature="0.01" damping="0.01" limited="true"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="grid" builtin="checker" mark="edge" rgb1="0.25 0.3 0.35" rgb2="0.2 0.25 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="base_motor_holder_so101_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="base_so101_v2_material" rgba="1 0.82 0.12 1"/>
+    <material name="sts3215_03a_v1_material" rgba="0.1 0.1 0.1 1"/>
+    <material name="waveshare_mounting_plate_so101_v2_material" rgba="1 0.82 0.12 1"/>
+    <material name="motor_holder_so101_base_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="rotation_pitch_so101_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="upper_arm_so101_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="under_arm_so101_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="motor_holder_so101_wrist_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="sts3215_03a_no_horn_v1_material" rgba="0.1 0.1 0.1 1"/>
+    <material name="wrist_roll_pitch_so101_v2_material" rgba="1 0.82 0.12 1"/>
+    <material name="wrist_roll_follower_so101_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="moving_jaw_so101_v1_material" rgba="1 0.82 0.12 1"/>
+    <material name="grid" texture="grid" texrepeat="10 10" texuniform="true"/>
+    <mesh name="waveshare_mounting_plate_so101_v2" content_type="model/stl" file="waveshare_mounting_plate_so101_v2.stl"/>
+    <mesh name="sts3215_03a_v1" content_type="model/stl" file="sts3215_03a_v1.stl"/>
+    <mesh name="motor_holder_so101_base_v1" content_type="model/stl" file="motor_holder_so101_base_v1.stl"/>
+    <mesh name="wrist_roll_follower_so101_v1" content_type="model/stl" file="wrist_roll_follower_so101_v1.stl"/>
+    <mesh name="moving_jaw_so101_v1" content_type="model/stl" file="moving_jaw_so101_v1.stl"/>
+    <mesh name="base_motor_holder_so101_v1" content_type="model/stl" file="base_motor_holder_so101_v1.stl"/>
+    <mesh name="upper_arm_so101_v1" content_type="model/stl" file="upper_arm_so101_v1.stl"/>
+    <mesh name="wrist_roll_pitch_so101_v2" content_type="model/stl" file="wrist_roll_pitch_so101_v2.stl"/>
+    <mesh name="under_arm_so101_v1" content_type="model/stl" file="under_arm_so101_v1.stl"/>
+    <mesh name="rotation_pitch_so101_v1" content_type="model/stl" file="rotation_pitch_so101_v1.stl"/>
+    <mesh name="motor_holder_so101_wrist_v1" content_type="model/stl" file="motor_holder_so101_wrist_v1.stl"/>
+    <mesh name="sts3215_03a_no_horn_v1" content_type="model/stl" file="sts3215_03a_no_horn_v1.stl"/>
+    <mesh name="base_so101_v2" content_type="model/stl" file="base_so101_v2.stl"/>
+    <mesh name="plate_mesh" vertex="0.14 0 0 0.139907 0.0362612 0 0.139628 0.0456536 0 0.139162 0.0521981 0 0.138506 0.0573554 0 0.137658 0.0616513 0 0.136614 0.0653415 0 0.135368 0.0685716 0 0.133914 0.071433 0 0.132243 0.073987 0 0.130346 0.0762766 0 0.128209 0.0783334 0 0.125817 0.0801809 0 0.123148 0.0818372 0 0.120177 0.0833166 0 0.11687 0.0846301 0 0.113181 0.0857866 0 0.109048 0.0867933 0 0.104382 0.0876559 0 0.0990519 0.0883789 0 0.0928467 0.0889659 0 0.0853972 0.0894198 0 0.0759441 0.0897426 0 0.0623773 0.0899357 0 0.0100005 0.09 0 -0.0423773 0.0899357 0 -0.0559441 0.0897426 0 -0.0653972 0.0894198 0 -0.0728467 0.0889659 0 -0.0790519 0.0883789 0 -0.0843822 0.0876559 0 -0.0890479 0.0867933 0 -0.0931811 0.0857866 0 -0.0968701 0.0846301 0 -0.100177 0.0833166 0 -0.103148 0.0818372 0 -0.105817 0.0801809 0 -0.108209 0.0783334 0 -0.110346 0.0762766 0 -0.112243 0.073987 0 -0.113914 0.071433 0 -0.115368 0.0685716 0 -0.116614 0.0653415 0 -0.117658 0.0616513 0 -0.118506 0.0573554 0 -0.119162 0.0521981 0 -0.119628 0.0456536 0 -0.119907 0.0362612 0 -0.12 4.46937e-07 0 -0.119907 -0.0362612 0 -0.119628 -0.0456536 0 -0.119162 -0.0521981 0 -0.118506 -0.0573554 0 -0.117658 -0.0616513 0 -0.116614 -0.0653415 0 -0.115368 -0.0685716 0 -0.113914 -0.071433 0 -0.112243 -0.073987 0 -0.110346 -0.0762766 0 -0.108209 -0.0783334 0 -0.105817 -0.0801809 0 -0.103148 -0.0818372 0 -0.100177 -0.0833166 0 -0.0968701 -0.0846301 0 -0.0931811 -0.0857866 0 -0.0890479 -0.0867933 0 -0.0843822 -0.0876559 0 -0.0790519 -0.0883789 0 -0.0728467 -0.0889659 0 -0.0653972 -0.0894198 0 -0.0559441 -0.0897426 0 -0.0423773 -0.0899357 0 0.00999926 -0.09 0 0.0623773 -0.0899357 0 0.0759441 -0.0897426 0 0.0853972 -0.0894198 0 0.0928467 -0.0889659 0 0.0990519 -0.0883789 0 0.104382 -0.0876559 0 0.109048 -0.0867933 0 0.113181 -0.0857866 0 0.11687 -0.0846301 0 0.120177 -0.0833166 0 0.123148 -0.0818372 0 0.125817 -0.0801809 0 0.128209 -0.0783334 0 0.130346 -0.0762766 0 0.132243 -0.073987 0 0.133914 -0.071433 0 0.135368 -0.0685716 0 0.136614 -0.0653415 0 0.137658 -0.0616513 0 0.138506 -0.0573554 0 0.139162 -0.0521981 0 0.139628 -0.0456536 0 0.139907 -0.0362612 0 0.14 0 -0.006 0.139907 0.0362612 -0.006 0.139628 0.0456536 -0.006 0.139162 0.0521981 -0.006 0.138506 0.0573554 -0.006 0.137658 0.0616513 -0.006 0.136614 0.0653415 -0.006 0.135368 0.0685716 -0.006 0.133914 0.071433 -0.006 0.132243 0.073987 -0.006 0.130346 0.0762766 -0.006 0.128209 0.0783334 -0.006 0.125817 0.0801809 -0.006 0.123148 0.0818372 -0.006 0.120177 0.0833166 -0.006 0.11687 0.0846301 -0.006 0.113181 0.0857866 -0.006 0.109048 0.0867933 -0.006 0.104382 0.0876559 -0.006 0.0990519 0.0883789 -0.006 0.0928467 0.0889659 -0.006 0.0853972 0.0894198 -0.006 0.0759441 0.0897426 -0.006 0.0623773 0.0899357 -0.006 0.0100005 0.09 -0.006 -0.0423773 0.0899357 -0.006 -0.0559441 0.0897426 -0.006 -0.0653972 0.0894198 -0.006 -0.0728467 0.0889659 -0.006 -0.0790519 0.0883789 -0.006 -0.0843822 0.0876559 -0.006 -0.0890479 0.0867933 -0.006 -0.0931811 0.0857866 -0.006 -0.0968701 0.0846301 -0.006 -0.100177 0.0833166 -0.006 -0.103148 0.0818372 -0.006 -0.105817 0.0801809 -0.006 -0.108209 0.0783334 -0.006 -0.110346 0.0762766 -0.006 -0.112243 0.073987 -0.006 -0.113914 0.071433 -0.006 -0.115368 0.0685716 -0.006 -0.116614 0.0653415 -0.006 -0.117658 0.0616513 -0.006 -0.118506 0.0573554 -0.006 -0.119162 0.0521981 -0.006 -0.119628 0.0456536 -0.006 -0.119907 0.0362612 -0.006 -0.12 4.46937e-07 -0.006 -0.119907 -0.0362612 -0.006 -0.119628 -0.0456536 -0.006 -0.119162 -0.0521981 -0.006 -0.118506 -0.0573554 -0.006 -0.117658 -0.0616513 -0.006 -0.116614 -0.0653415 -0.006 -0.115368 -0.0685716 -0.006 -0.113914 -0.071433 -0.006 -0.112243 -0.073987 -0.006 -0.110346 -0.0762766 -0.006 -0.108209 -0.0783334 -0.006 -0.105817 -0.0801809 -0.006 -0.103148 -0.0818372 -0.006 -0.100177 -0.0833166 -0.006 -0.0968701 -0.0846301 -0.006 -0.0931811 -0.0857866 -0.006 -0.0890479 -0.0867933 -0.006 -0.0843822 -0.0876559 -0.006 -0.0790519 -0.0883789 -0.006 -0.0728467 -0.0889659 -0.006 -0.0653972 -0.0894198 -0.006 -0.0559441 -0.0897426 -0.006 -0.0423773 -0.0899357 -0.006 0.00999926 -0.09 -0.006 0.0623773 -0.0899357 -0.006 0.0759441 -0.0897426 -0.006 0.0853972 -0.0894198 -0.006 0.0928467 -0.0889659 -0.006 0.0990519 -0.0883789 -0.006 0.104382 -0.0876559 -0.006 0.109048 -0.0867933 -0.006 0.113181 -0.0857866 -0.006 0.11687 -0.0846301 -0.006 0.120177 -0.0833166 -0.006 0.123148 -0.0818372 -0.006 0.125817 -0.0801809 -0.006 0.128209 -0.0783334 -0.006 0.130346 -0.0762766 -0.006 0.132243 -0.073987 -0.006 0.133914 -0.071433 -0.006 0.135368 -0.0685716 -0.006 0.136614 -0.0653415 -0.006 0.137658 -0.0616513 -0.006 0.138506 -0.0573554 -0.006 0.139162 -0.0521981 -0.006 0.139628 -0.0456536 -0.006 0.139907 -0.0362612 -0.006"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" conaffinity="3" friction="0.001 0 0" material="grid"/>
+    <camera name="track" quat="0.850651 0.525731 0 0" pos="0.15 -0.9 0.45" mode="trackcom"/>
+    <camera name="top" pos="0.15 0 1.2" mode="trackcom"/>
+    <light pos="0 0 3" type="directional"/>
+    <body name="base" childclass="so101_new_calib">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" quat="0.420519 0.558763 0.57198 0.428704" mass="0.147" diaginertia="0.000136127 0.000131807 0.000113233"/>
+      <joint name="root" class="main" type="free"/>
+      <geom class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" material="base_motor_holder_so101_v1_material" mesh="base_motor_holder_so101_v1"/>
+      <geom class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" material="base_so101_v2_material" mesh="base_so101_v2"/>
+      <geom class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" material="sts3215_03a_v1_material" mesh="sts3215_03a_v1"/>
+      <geom class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" material="waveshare_mounting_plate_so101_v2_material" mesh="waveshare_mounting_plate_so101_v2"/>
+      <site name="baseframe" quat="1 0 0 0" group="3"/>
+      <body name="shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="0 0 -1 0">
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" quat="0.999865 0.00149568 0.0097084 0.0132043" mass="0.100006" diaginertia="8.37836e-05 8.10388e-05 2.39552e-05"/>
+        <joint name="shoulder_pan" class="sts3215" range="-1.91986 1.91986"/>
+        <geom class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" material="sts3215_03a_v1_material" mesh="sts3215_03a_v1"/>
+        <geom class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" material="motor_holder_so101_base_v1_material" mesh="motor_holder_so101_base_v1"/>
+        <geom class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" material="rotation_pitch_so101_v1_material" mesh="rotation_pitch_so101_v1"/>
+        <geom name="shoulder_col" size="0.018 0.0323876" pos="-0.0151996 -0.0091389 -0.0271" quat="0.958316 -0.147223 0.244858 0" type="capsule" contype="2" group="3" friction="0.5" rgba="1 0.5 0 0.3"/>
+        <body name="upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" quat="0.453195 0.454063 0.541891 0.542951" mass="0.103" diaginertia="0.000150873 0.000142487 3.72451e-05"/>
+          <joint name="shoulder_lift" class="sts3215" range="-1.74533 1.74533"/>
+          <geom class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" material="sts3215_03a_v1_material" mesh="sts3215_03a_v1"/>
+          <geom class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" material="upper_arm_so101_v1_material" mesh="upper_arm_so101_v1"/>
+          <geom name="upper_arm_col" size="0.018 0.058" pos="-0.056285 -0.014 0" quat="0.707107 -0.170681 0.686198 0" type="capsule" contype="2" group="3" friction="0.5" rgba="1 0.5 0 0.3"/>
+          <body name="lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <inertial pos="-0.0980701 0.00324376 0.0182831" quat="0.510729 0.517006 0.487966 0.483477" mass="0.104" diaginertia="0.000160262 0.000145304 2.83125e-05"/>
+            <joint name="elbow_flex" class="sts3215" range="-1.69 1.69"/>
+            <geom class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" material="under_arm_so101_v1_material" mesh="under_arm_so101_v1"/>
+            <geom class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" material="motor_holder_so101_wrist_v1_material" mesh="motor_holder_so101_wrist_v1"/>
+            <geom class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" material="sts3215_03a_v1_material" mesh="sts3215_03a_v1"/>
+            <geom name="lower_arm_col" size="0.018 0.0675001" pos="-0.06745 0.0026 0" quat="0.707107 0.0272367 0.706582 0" type="capsule" contype="2" group="3" friction="0.5" rgba="1 0.5 0 0.3"/>
+            <body name="wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" quat="0.967143 0.254226 0.00162226 -0.000146307" mass="0.079" diaginertia="3.68265e-05 2.74474e-05 1.89434e-05"/>
+              <joint name="wrist_flex" class="sts3215" range="-1.65806 1.65806"/>
+              <geom class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" material="sts3215_03a_no_horn_v1_material" mesh="sts3215_03a_no_horn_v1"/>
+              <geom class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" material="wrist_roll_pitch_so101_v2_material" mesh="wrist_roll_pitch_so101_v2"/>
+              <geom name="wrist_col" size="0.018 0.0318623" pos="0 -0.03055 0.00905" quat="0.598316 -0.80126 0 0" type="capsule" contype="2" group="3" friction="0.5" rgba="1 0.5 0 0.3"/>
+              <body name="gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <inertial pos="0.000213627 0.000245138 -0.025187" quat="0.600717 0.355993 0.35863 0.61951" mass="0.087" diaginertia="4.33735e-05 3.77229e-05 2.42839e-05"/>
+                <joint name="wrist_roll" class="sts3215" range="-2.74385 2.84121"/>
+                <geom class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" material="sts3215_03a_v1_material" mesh="sts3215_03a_v1"/>
+                <geom class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" material="wrist_roll_follower_so101_v1_material" mesh="wrist_roll_follower_so101_v1"/>
+                <geom name="tip" size="0.012" pos="-0.0079 -0.000218121 -0.0981274" contype="2" group="1" rgba="0.1 0.1 0.1 1"/>
+                <site name="gripperframe" pos="-0.0079 -0.000218121 -0.0981274" quat="0.707107 0 0.707107 0" group="3"/>
+                <site name="tip_site" size="0.004" pos="-0.0079 -0.000218121 -0.0981274"/>
+                <body name="moving_jaw_so101_v1" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 -1.85362e-08 1.85362e-08">
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" quat="0.695265 0.717965 -0.0245618 -0.0230097" mass="0.012" diaginertia="6.63582e-06 5.29092e-06 1.86523e-06"/>
+                  <joint name="gripper" class="sts3215" range="-0.174533 1.74533"/>
+                  <geom class="visual" pos="0 0 0.0189" quat="1 0 0 0" material="moving_jaw_so101_v1_material" mesh="moving_jaw_so101_v1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="sled">
+        <inertial pos="-0.0223849 0 -0.003" mass="0.276364" diaginertia="0.000747011 0.00155768 0.00230303"/>
+        <geom name="plate" quat="1 0 0 0" type="mesh" group="1" friction="0.5" rgba="0.85 0.85 0.9 1" mesh="plate_mesh"/>
+        <geom size="0.035 0.03 0.012" pos="-0.09 0 0.012" type="box" contype="0" conaffinity="0" group="2" rgba="0.2 0.3 0.8 1"/>
+        <geom name="skid0" size="0.006" pos="0.115 0.07 -0.01" group="1" friction="0.15" rgba="1 1 1 1"/>
+        <geom name="skid1" size="0.006" pos="0.115 -0.07 -0.01" group="1" friction="0.15" rgba="1 1 1 1"/>
+        <geom name="skid2" size="0.006" pos="-0.095 0.07 -0.01" group="1" friction="0.15" rgba="1 1 1 1"/>
+        <geom name="skid3" size="0.006" pos="-0.095 -0.07 -0.01" group="1" friction="0.15" rgba="1 1 1 1"/>
+        <site name="imu" size="0.008" pos="-0.06 0 0" group="1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="shoulder_pan" joint="shoulder_pan" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="shoulder_lift" joint="shoulder_lift" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="elbow_flex" joint="elbow_flex" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="wrist_flex" joint="wrist_flex" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="wrist_roll" joint="wrist_roll" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="gripper" joint="gripper" ctrlrange="-5 5" ctrllimited="true"/>
+  </actuator>
+
+  <sensor>
+    <gyro site="imu" name="gyro"/>
+    <accelerometer site="imu" name="accel"/>
+  </sensor>
+</mujoco>
