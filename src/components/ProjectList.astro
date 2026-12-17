@@ -51,7 +51,12 @@ const projects = [...Astro.props.projects].sort(
     if (!btn) return;
     const field = btn.dataset.value!;
     filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    for (const li of items) li.hidden = !!field && !li.dataset.field!.split(' ').includes(field);
+    // Every project stays listed: matches are marked, the rest greyed out.
+    for (const li of items) {
+      const match = !!field && li.dataset.field!.split(' ').includes(field);
+      li.classList.toggle('match', match);
+      li.classList.toggle('dim', !!field && !match);
+    }
   });
 
   filters.hidden = false;

@@ -98,6 +98,16 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .entries li.planned .title { color: var(--muted); }
 .entries li.planned .title .badge { color: var(--muted); }
 
+/* project filters: non-matching projects fade, matching ones lift onto a soft shadowed card
+   drawn by ::before (inset past the row edges, so nothing shifts) */
+.entries li { position: relative; isolation: isolate; transition: opacity .15s; }
+.entries li.dim { opacity: .35; }
+.entries li.dim:hover { opacity: .7; }
+.entries li.match::before {
+  content: ''; position: absolute; inset: 4px -12px; border-radius: 8px; z-index: -1; pointer-events: none;
+  background: var(--bg); box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+}
+
 /* home page highlight reels */
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 40px 0 8px; }
 .section-head h2 { margin: 0; }
